@@ -1,0 +1,193 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Updated color system to match brand colors */
+:root {
+  /* Brand Colors - Primary (Dark Blue) */
+  --primary-900: #0a1425; /* Darker shade */
+  --primary-800: #0f203a; /* Main Dark Blue - Cards, Stats Bar */
+  --primary-700: #1a2f52;
+  --primary-600: #254069;
+  --primary-500: #305181;
+
+  /* Brand Colors - Secondary (Light Purple/Lavender) */
+  --secondary-200: #e8dffb;
+  --secondary-300: #d4c6f8;
+  --secondary-400: #c9b5f7;
+  --secondary-500: #bfa4f6; /* Main Purple - Buttons, Healthcare Card, Gradient Bottom */
+  --secondary-600: #ab8be3;
+
+  /* Brand Colors - Accent (Sky Blue) */
+  --accent-400: #a8d4f7;
+  --accent-500: #78b9f5; /* Study Abroad Card Blue */
+  --accent-600: #5aa7e8;
+
+  /* Neutral Colors */
+  --white: #ffffff; /* Text, White Sections */
+  --neutral-50: #f9fafb;
+  --neutral-100: #f3f4f6;
+  --neutral-200: #e5e7eb;
+  --neutral-300: #d1d5db;
+  --neutral-400: #9ca3af;
+  --neutral-500: #6b7280;
+  --neutral-600: #4b5563;
+  --neutral-700: #374151;
+  --neutral-800: #1f2937;
+  --neutral-900: #111827;
+
+  /* Semantic Tokens */
+  --background: var(--white);
+  --foreground: var(--primary-800);
+  --card: var(--white);
+  --card-foreground: var(--primary-800);
+  --popover: var(--white);
+  --popover-foreground: var(--primary-800);
+
+  /* Primary = Purple for buttons */
+  --primary: var(--secondary-500);
+  --primary-foreground: var(--white);
+
+  /* Secondary = Dark Blue for cards/sections */
+  --secondary: var(--primary-800);
+  --secondary-foreground: var(--white);
+
+  --muted: var(--neutral-100);
+  --muted-foreground: var(--neutral-500);
+  --accent: var(--accent-500);
+  --accent-foreground: var(--white);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: var(--white);
+  --border: var(--neutral-200);
+  --input: var(--neutral-200);
+  --ring: var(--secondary-500);
+
+  /* Chart Colors using brand palette */
+  --chart-1: var(--accent-500);
+  --chart-2: var(--secondary-500);
+  --chart-3: var(--primary-800);
+  --chart-4: var(--accent-400);
+  --chart-5: var(--secondary-400);
+
+  --radius: 0.625rem;
+
+  /* Sidebar using brand colors */
+  --sidebar: var(--white);
+  --sidebar-foreground: var(--primary-800);
+  --sidebar-primary: var(--secondary-500);
+  --sidebar-primary-foreground: var(--white);
+  --sidebar-accent: var(--neutral-50);
+  --sidebar-accent-foreground: var(--primary-800);
+  --sidebar-border: var(--neutral-200);
+  --sidebar-ring: var(--secondary-500);
+}
+
+/* Dark mode with brand colors */
+.dark {
+  --background: var(--primary-800);
+  --foreground: var(--white);
+  --card: var(--primary-700);
+  --card-foreground: var(--white);
+  --popover: var(--primary-700);
+  --popover-foreground: var(--white);
+  --primary: var(--secondary-500);
+  --primary-foreground: var(--white);
+  --secondary: var(--primary-600);
+  --secondary-foreground: var(--white);
+  --muted: var(--primary-600);
+  --muted-foreground: var(--neutral-400);
+  --accent: var(--accent-500);
+  --accent-foreground: var(--white);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: var(--primary-600);
+  --input: var(--primary-600);
+  --ring: var(--secondary-500);
+  --chart-1: var(--accent-500);
+  --chart-2: var(--secondary-500);
+  --chart-3: var(--accent-400);
+  --chart-4: var(--secondary-400);
+  --chart-5: var(--primary-600);
+  --sidebar: var(--primary-900);
+  --sidebar-foreground: var(--white);
+  --sidebar-primary: var(--secondary-500);
+  --sidebar-primary-foreground: var(--white);
+  --sidebar-accent: var(--primary-700);
+  --sidebar-accent-foreground: var(--white);
+  --sidebar-border: var(--primary-600);
+  --sidebar-ring: var(--secondary-500);
+}
+
+/* Tailwind v4 theme configuration with brand colors */
+@theme inline {
+  --font-sans: "Geist", "Geist Fallback";
+  --font-mono: "Geist Mono", "Geist Mono Fallback";
+
+  /* Brand Color Tokens */
+  --color-brand-dark-blue-900: #0a1425;
+  --color-brand-dark-blue: #0f203a;
+  --color-brand-dark-blue-700: #1a2f52;
+  --color-brand-purple: #bfa4f6;
+  --color-brand-purple-600: #ab8be3;
+  --color-brand-sky-blue: #78b9f5;
+  --color-brand-white: #ffffff;
+
+  /* Semantic Design Tokens */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Utility classes for gradient backgrounds */
+@layer utilities {
+  .gradient-hero {
+    background: linear-gradient(180deg, #0f203a 0%, #bfa4f6 100%);
+  }
+
+  .gradient-hero-radial {
+    background: radial-gradient(ellipse at top, #0f203a 0%, #bfa4f6 100%);
+  }
+}
