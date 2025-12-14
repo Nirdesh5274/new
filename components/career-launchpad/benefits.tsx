@@ -78,7 +78,7 @@ export function Benefits() {
   }, [])
 
   return (
-    <section ref={sectionRef} className="py-16 md:py-24 px-4 md:px-6 lg:px-8 bg-gradient-to-b from-white to-[#f8f6ff]">
+    <section ref={sectionRef} className="py-8 sm:py-12 md:py-16 lg:py-24 px-4 sm:px-6 md:px-8 bg-gradient-to-b from-white to-[#f8f6ff]">
       <div className="w-full max-w-[1400px] mx-auto">
         <div
           className={`text-center mb-16 transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
@@ -89,16 +89,16 @@ export function Benefits() {
               Program Benefits
             </span>
           </div>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-[#0F203A] mb-5">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-[#0F203A] mb-4 sm:mb-5">
             What You Will{" "}
             <span className="bg-gradient-to-r from-[#BFA4F6] to-[#78B9F5] bg-clip-text text-transparent">Get</span>
           </h2>
-          <p className="text-[#0F203A]/60 max-w-2xl mx-auto text-lg md:text-xl leading-relaxed">
+          <p className="text-[#0F203A]/60 max-w-2xl mx-auto text-base sm:text-lg md:text-xl leading-relaxed px-2 sm:px-0">
             Everything you need to transform your career in one comprehensive program
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
           {benefits.map((benefit, index) => {
             const Icon = benefit.icon
             const isHovered = hoveredIndex === index
@@ -136,7 +136,7 @@ export function Benefits() {
                       <div
                         className={`w-20 h-20 rounded-2xl flex items-center justify-center transition-all duration-500 ${
                           isHovered
-                            ? `bg-gradient-to-br ${benefit.gradient} shadow-xl rotate-6 scale-110`
+                            ? `bg-gradient-to-br ${benefit.gradient} shadow-xl scale-110`
                             : "bg-gradient-to-br from-[#f5f3ff] to-[#f0f7ff]"
                         }`}
                         style={{

@@ -93,7 +93,7 @@ export function SuccessStories() {
   return (
     <section
       ref={sectionRef}
-      className="py-12 md:py-16 px-4 md:px-6 lg:px-8 bg-gradient-to-br from-[#0F203A] via-[#162a48] to-[#0F203A] relative overflow-hidden"
+      className="py-8 sm:py-10 md:py-12 lg:py-16 px-4 sm:px-6 md:px-8 bg-gradient-to-br from-[#0F203A] via-[#162a48] to-[#0F203A] relative overflow-hidden"
     >
       {/* Enhanced background decorations */}
       <div className="absolute inset-0 overflow-hidden">

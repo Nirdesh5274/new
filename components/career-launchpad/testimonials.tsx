@@ -74,7 +74,7 @@ export function Testimonials() {
   return (
     <section
       ref={sectionRef}
-      className="py-12 md:py-16 px-4 md:px-6 lg:px-8 bg-gradient-to-br from-white via-[#f8f9ff] to-white"
+      className="py-8 sm:py-10 md:py-12 lg:py-16 px-4 sm:px-6 md:px-8 bg-gradient-to-br from-white via-[#f8f9ff] to-white"
     >
       <div className="w-full max-w-[1200px] mx-auto">
         <div
@@ -83,8 +83,8 @@ export function Testimonials() {
           <span className="inline-block bg-[#78B9F5]/15 text-[#78B9F5] px-5 py-2 rounded-full text-sm font-bold mb-4">
             Student Reviews
           </span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#0F203A] mb-4">What Our Students Say</h2>
-          <p className="text-[#0F203A]/60 max-w-2xl mx-auto text-lg">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-[#0F203A] mb-3 sm:mb-4">What Our Students Say</h2>
+          <p className="text-[#0F203A]/60 max-w-2xl mx-auto text-base sm:text-lg px-2 sm:px-0">
             Hear from our successful graduates about their transformation journey
           </p>
         </div>
@@ -94,9 +94,9 @@ export function Testimonials() {
         >
           <Card className="bg-white border-0 rounded-3xl shadow-2xl shadow-[#BFA4F6]/15 overflow-hidden">
             <CardContent className="p-0">
-              <div className="grid md:grid-cols-5">
+              <div className="grid grid-cols-1 md:grid-cols-5">
                 {/* Left - Testimonial content */}
-                <div className="md:col-span-3 p-8 md:p-12 relative">
+                <div className="md:col-span-3 p-6 sm:p-8 md:p-12 relative">
                   <Quote className="absolute top-8 left-8 h-16 w-16 text-[#BFA4F6]/10" />
 
                   <div
@@ -109,7 +109,7 @@ export function Testimonials() {
                       ))}
                     </div>
 
-                    <p className="text-xl md:text-2xl text-[#0F203A] mb-8 leading-relaxed relative z-10">
+                    <p className="text-lg sm:text-xl md:text-2xl text-[#0F203A] mb-6 sm:mb-8 leading-relaxed relative z-10">
                       "{testimonials[currentIndex].content}"
                     </p>
 

@@ -56,7 +56,7 @@ export function MentorshipStructure() {
   }, [])
 
   return (
-    <section ref={sectionRef} className="py-12 md:py-16 px-4 md:px-6 lg:px-8 bg-[#BFA4F6] relative overflow-hidden">
+    <section ref={sectionRef} className="py-8 sm:py-10 md:py-12 lg:py-16 px-4 sm:px-6 md:px-8 bg-[#BFA4F6] relative overflow-hidden">
       {/* Enhanced background decorations */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-10 left-10 w-40 h-40 bg-white/10 rounded-full blur-3xl" />
@@ -74,8 +74,8 @@ export function MentorshipStructure() {
           <span className="inline-block bg-white/25 backdrop-blur-sm text-white px-5 py-2 rounded-full text-sm font-bold mb-4">
             Program Structure
           </span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">How It Works</h2>
-          <p className="text-white/80 max-w-2xl mx-auto text-lg">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-3 sm:mb-4">How It Works</h2>
+          <p className="text-white/80 max-w-2xl mx-auto text-base sm:text-lg px-2 sm:px-0">
             A structured 4-phase journey designed to transform you into a job-ready professional
           </p>
         </div>
@@ -90,7 +90,7 @@ export function MentorshipStructure() {
             />
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {steps.map((item, index) => {
               const Icon = item.icon
               const isActive = activeStep === index
@@ -129,7 +129,7 @@ export function MentorshipStructure() {
                     <div
                       className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-4 transition-all duration-500 ${
                         isActive
-                          ? "bg-gradient-to-br from-[#BFA4F6] to-[#78B9F5] scale-110 rotate-6"
+                          ? "bg-gradient-to-br from-[#BFA4F6] to-[#78B9F5] scale-110"
                           : "bg-[#BFA4F6]/10"
                       }`}
                     >

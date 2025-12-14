@@ -69,12 +69,20 @@ export function Mentors() {
   }, [])
 
   return (
-    <section ref={sectionRef} className="py-12 md:py-16 px-4 md:px-6 lg:px-8 bg-[#0F203A] relative overflow-hidden">
+    <section ref={sectionRef} className="py-8 sm:py-10 md:py-12 lg:py-16 px-4 sm:px-6 md:px-8 bg-gradient-to-br from-[#0F203A] via-[#162a48] to-[#0F203A] relative overflow-hidden">
       {/* Enhanced background */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-20 right-20 w-72 h-72 bg-[#BFA4F6]/10 rounded-full blur-3xl" />
         <div className="absolute bottom-20 left-20 w-56 h-56 bg-[#78B9F5]/10 rounded-full blur-3xl" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-radial from-[#BFA4F6]/5 to-transparent rounded-full" />
+        {/* Grid pattern */}
+        <div
+          className="absolute inset-0 opacity-5"
+          style={{
+            backgroundImage: `linear-gradient(to right, white 1px, transparent 1px), linear-gradient(to bottom, white 1px, transparent 1px)`,
+            backgroundSize: "40px 40px",
+          }}
+        />
       </div>
 
       <div className="w-full max-w-[1400px] mx-auto relative z-10">
@@ -84,13 +92,13 @@ export function Mentors() {
           <span className="inline-block bg-[#78B9F5]/20 text-[#78B9F5] px-5 py-2 rounded-full text-sm font-bold mb-4 backdrop-blur-sm">
             Expert Mentors
           </span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">Learn From Industry Experts</h2>
-          <p className="text-white/60 max-w-2xl mx-auto text-lg">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-3 sm:mb-4">Learn From Industry Experts</h2>
+          <p className="text-white/60 max-w-2xl mx-auto text-base sm:text-lg px-2 sm:px-0">
             Our mentors bring decades of combined experience from top companies worldwide
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {mentors.map((mentor, index) => {
             const isHovered = hoveredIndex === index
             return (
@@ -115,7 +123,7 @@ export function Mentors() {
 
                     <div
                       className={`relative w-20 h-20 mx-auto bg-white rounded-2xl flex items-center justify-center transition-all duration-500 ${
-                        isHovered ? "scale-110 rotate-6 shadow-xl" : ""
+                        isHovered ? "scale-110 shadow-xl" : ""
                       }`}
                     >
                       <span className="text-2xl font-bold" style={{ color: mentor.color }}>

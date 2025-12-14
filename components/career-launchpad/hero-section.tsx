@@ -14,9 +14,9 @@ export function HeroSection() {
   const highlights = ["Industry Expert Mentors", "Live Project Experience", "Guaranteed Placement Support"]
 
   return (
-    <section className="bg-white py-8 md:py-12 px-4 md:px-6 lg:px-8">
-      <div className="w-full max-w-[1400px] mx-auto">
-        <div className="bg-gradient-to-br from-[#0F203A] via-[#162a48] to-[#1a2f4a] rounded-[2rem] overflow-hidden relative">
+    <section className="bg-white py-4 md:py-8 lg:py-12 px-2 sm:px-3 md:px-4">
+      <div className="w-full mx-auto">
+        <div className="bg-gradient-to-br from-[#0F203A] via-[#162a48] to-[#1a2f4a] rounded-none md:rounded-[2rem] overflow-hidden relative">
           {/* Animated background elements */}
           <div className="absolute inset-0 overflow-hidden">
             {/* Glowing orbs */}
@@ -51,7 +51,7 @@ export function HeroSection() {
             />
           </div>
 
-          <div className="relative z-10 px-6 md:px-12 lg:px-20 py-12 md:py-16 lg:py-20">
+          <div className="relative z-10 px-4 sm:px-6 md:px-12 lg:px-20 py-8 sm:py-10 md:py-16 lg:py-20">
             <div className="text-center max-w-4xl mx-auto">
               {/* Badge */}
               <div
@@ -65,7 +65,7 @@ export function HeroSection() {
 
               {/* Main Heading - Strong headline focus */}
               <h1
-                className={`text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-extrabold mb-6 leading-[1.1] transition-all duration-700 delay-100 ${
+                className={`text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-extrabold mb-4 sm:mb-6 leading-[1.15] sm:leading-[1.1] transition-all duration-700 delay-100 ${
                   isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
                 }`}
               >
@@ -80,7 +80,7 @@ export function HeroSection() {
 
               {/* Subtitle */}
               <p
-                className={`text-lg md:text-xl text-white/70 mb-8 max-w-2xl mx-auto leading-relaxed transition-all duration-700 delay-200 ${
+                className={`text-base sm:text-lg md:text-xl text-white/70 mb-6 sm:mb-8 max-w-2xl mx-auto leading-relaxed px-2 sm:px-0 transition-all duration-700 delay-200 ${
                   isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
                 }`}
               >
@@ -90,7 +90,7 @@ export function HeroSection() {
 
               {/* Highlight points */}
               <div
-                className={`flex flex-wrap justify-center gap-4 md:gap-6 mb-10 transition-all duration-700 delay-300 ${
+                className={`flex flex-wrap justify-center gap-3 sm:gap-4 md:gap-6 mb-6 sm:mb-8 md:mb-10 px-2 sm:px-0 transition-all duration-700 delay-300 ${
                   isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
                 }`}
               >
@@ -104,13 +104,13 @@ export function HeroSection() {
 
               {/* CTA Buttons - Apply Now / Talk to Expert */}
               <div
-                className={`flex flex-col sm:flex-row items-center justify-center gap-4 mb-10 transition-all duration-700 delay-400 ${
+                className={`flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 mb-6 sm:mb-8 md:mb-10 px-4 sm:px-0 transition-all duration-700 delay-400 ${
                   isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
                 }`}
               >
                 <Button
                   size="lg"
-                  className="bg-gradient-to-r from-[#BFA4F6] to-[#a88be8] hover:from-[#ab8be3] hover:to-[#9678d4] text-white font-bold px-10 py-7 text-lg transition-all duration-300 rounded-xl group shadow-xl shadow-[#BFA4F6]/30 hover:shadow-2xl hover:shadow-[#BFA4F6]/40 hover:scale-105"
+                  className="w-full sm:w-auto bg-gradient-to-r from-[#BFA4F6] to-[#a88be8] hover:from-[#ab8be3] hover:to-[#9678d4] text-white font-bold px-6 sm:px-10 py-6 sm:py-7 text-base sm:text-lg transition-all duration-300 rounded-xl group shadow-xl shadow-[#BFA4F6]/30 hover:shadow-2xl hover:shadow-[#BFA4F6]/40 hover:scale-105"
                 >
                   <Play className="mr-2 h-5 w-5 group-hover:scale-110 transition-transform" />
                   Apply Now
@@ -120,7 +120,7 @@ export function HeroSection() {
                 <Button
                   size="lg"
                   variant="outline"
-                  className="border-2 border-white/30 bg-white/5 backdrop-blur-sm text-white hover:bg-white hover:text-[#0F203A] font-bold px-10 py-7 text-lg transition-all duration-300 rounded-xl group hover:scale-105 hover:shadow-xl"
+                  className="w-full sm:w-auto border-2 border-white/30 bg-white/5 backdrop-blur-sm text-white hover:bg-white hover:text-[#0F203A] font-bold px-6 sm:px-10 py-6 sm:py-7 text-base sm:text-lg transition-all duration-300 rounded-xl group hover:scale-105 hover:shadow-xl"
                 >
                   <Phone className="mr-2 h-5 w-5 group-hover:rotate-12 transition-transform" />
                   Talk to Expert
@@ -129,7 +129,7 @@ export function HeroSection() {
 
               {/* Trust indicators */}
               <div
-                className={`flex flex-wrap items-center justify-center gap-6 md:gap-10 transition-all duration-700 delay-500 ${
+                className={`flex flex-wrap items-center justify-center gap-3 sm:gap-4 md:gap-6 lg:gap-10 px-2 sm:px-0 transition-all duration-700 delay-500 ${
                   isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
                 }`}
               >

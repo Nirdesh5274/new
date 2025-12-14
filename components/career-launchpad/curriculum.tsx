@@ -77,7 +77,7 @@ export function Curriculum() {
   }, [])
 
   return (
-    <section ref={sectionRef} className="py-12 md:py-16 px-4 md:px-6 lg:px-8 bg-gradient-to-br from-[#f8f9ff] to-white">
+    <section ref={sectionRef} className="py-8 sm:py-10 md:py-12 lg:py-16 px-4 sm:px-6 md:px-8 bg-gradient-to-br from-[#f8f9ff] to-white">
       <div className="w-full max-w-[1200px] mx-auto">
         <div
           className={`text-center mb-12 transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
@@ -85,14 +85,14 @@ export function Curriculum() {
           <span className="inline-block bg-[#0F203A]/10 text-[#0F203A] px-5 py-2 rounded-full text-sm font-bold mb-4">
             Learning Path
           </span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#0F203A] mb-4">Curriculum Overview</h2>
-          <p className="text-[#0F203A]/60 max-w-2xl mx-auto text-lg">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-[#0F203A] mb-3 sm:mb-4">Curriculum Overview</h2>
+          <p className="text-[#0F203A]/60 max-w-2xl mx-auto text-base sm:text-lg px-2 sm:px-0">
             A comprehensive 13-week curriculum designed by industry experts
           </p>
         </div>
 
         {/* Enhanced timeline indicator */}
-        <div className="flex justify-center gap-4 mb-10">
+        <div className="flex flex-wrap justify-center gap-3 sm:gap-4 mb-8 sm:mb-10">
           <div className="flex items-center gap-2 bg-[#0F203A] text-white px-5 py-2.5 rounded-full text-sm font-semibold">
             <Clock className="h-4 w-4" />
             Total Duration: 13 Weeks
@@ -135,7 +135,7 @@ export function Curriculum() {
 
                   <div
                     className={`w-14 h-14 rounded-xl flex items-center justify-center transition-all duration-300 ${
-                      isOpen ? "rotate-6 scale-110" : ""
+                      isOpen ? "scale-110" : ""
                     }`}
                     style={{ backgroundColor: `${module.color}15` }}
                   >

@@ -52,12 +52,20 @@ export function TargetAudience() {
   }, [])
 
   return (
-    <section ref={sectionRef} className="py-12 md:py-16 px-4 md:px-6 lg:px-8 bg-[#0F203A] relative overflow-hidden">
+    <section ref={sectionRef} className="py-8 sm:py-10 md:py-12 lg:py-16 px-4 sm:px-6 md:px-8 bg-[#0F203A] relative overflow-hidden">
       {/* Background decorations */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-20 left-20 w-64 h-64 border border-white/5 rounded-full" />
         <div className="absolute bottom-20 right-20 w-48 h-48 border border-white/5 rounded-full" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-[#BFA4F6]/5 rounded-full blur-3xl" />
+        {/* Grid pattern */}
+        <div
+          className="absolute inset-0 opacity-5"
+          style={{
+            backgroundImage: `linear-gradient(to right, white 1px, transparent 1px), linear-gradient(to bottom, white 1px, transparent 1px)`,
+            backgroundSize: "40px 40px",
+          }}
+        />
       </div>
 
       <div className="w-full max-w-[1400px] mx-auto relative z-10">
@@ -67,13 +75,13 @@ export function TargetAudience() {
           <span className="inline-block bg-[#BFA4F6]/20 text-[#BFA4F6] px-5 py-2 rounded-full text-sm font-bold mb-4 backdrop-blur-sm">
             Target Audience
           </span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">Who Is This For?</h2>
-          <p className="text-white/60 max-w-2xl mx-auto text-lg">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-3 sm:mb-4">Who Is This For?</h2>
+          <p className="text-white/60 max-w-2xl mx-auto text-base sm:text-lg px-2 sm:px-0">
             Our program is designed for individuals at every stage of their career journey
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
           {audiences.map((audience, index) => {
             const Icon = audience.icon
             const isHovered = hoveredIndex === index
@@ -97,7 +105,7 @@ export function TargetAudience() {
                   <div className="flex items-start justify-between mb-4">
                     <div
                       className={`w-16 h-16 rounded-2xl flex items-center justify-center transition-all duration-300 ${
-                        isHovered ? "scale-110 rotate-6 shadow-lg" : ""
+                        isHovered ? "scale-110 shadow-lg" : ""
                       }`}
                       style={{ backgroundColor: `${audience.color}15` }}
                     >

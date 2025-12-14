@@ -55,11 +55,19 @@ export function FAQ() {
   }, [])
 
   return (
-    <section ref={sectionRef} className="py-12 md:py-16 px-4 md:px-6 lg:px-8 bg-[#0F203A] relative overflow-hidden">
+    <section ref={sectionRef} className="py-8 sm:py-10 md:py-12 lg:py-16 px-4 sm:px-6 md:px-8 bg-[#0F203A] relative overflow-hidden">
       {/* Enhanced background */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-20 left-20 w-72 h-72 bg-[#BFA4F6]/5 rounded-full blur-3xl" />
         <div className="absolute bottom-20 right-20 w-56 h-56 bg-[#78B9F5]/5 rounded-full blur-3xl" />
+        {/* Grid pattern */}
+        <div
+          className="absolute inset-0 opacity-5"
+          style={{
+            backgroundImage: `linear-gradient(to right, white 1px, transparent 1px), linear-gradient(to bottom, white 1px, transparent 1px)`,
+            backgroundSize: "40px 40px",
+          }}
+        />
       </div>
 
       <div className="w-full max-w-[1000px] mx-auto relative z-10">
@@ -70,8 +78,8 @@ export function FAQ() {
             <HelpCircle className="h-4 w-4" />
             Got Questions?
           </span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">Frequently Asked Questions</h2>
-          <p className="text-white/60 max-w-2xl mx-auto text-lg">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-3 sm:mb-4">Frequently Asked Questions</h2>
+          <p className="text-white/60 max-w-2xl mx-auto text-base sm:text-lg px-2 sm:px-0">
             Find answers to the most common questions about our program
           </p>
         </div>

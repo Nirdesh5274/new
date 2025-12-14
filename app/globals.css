@@ -190,4 +190,40 @@
   .gradient-hero-radial {
     background: radial-gradient(ellipse at top, #0f203a 0%, #bfa4f6 100%);
   }
+
+  /* Mobile-specific enhancements */
+  @media (max-width: 640px) {
+    /* Smooth scrolling for mobile */
+    html {
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Prevent horizontal scroll on mobile */
+    body {
+      overflow-x: hidden;
+    }
+
+    /* Optimize tap targets for mobile */
+    button, a {
+      min-height: 44px;
+      min-width: 44px;
+    }
+
+    /* Better readability on mobile */
+    p {
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+  }
+
+  /* Add smooth transitions for interactive elements */
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Improve touch interaction feedback */
+  button:active, a:active {
+    transform: scale(0.98);
+  }
 }
