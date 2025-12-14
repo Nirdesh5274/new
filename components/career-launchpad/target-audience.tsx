@@ -1,7 +1,7 @@
 "use client"
 
 import { Card, CardContent } from "@/components/ui/card"
-import { GraduationCap, Briefcase, Users, ArrowUpRight } from "lucide-react"
+import { GraduationCap, Briefcase, Users, ArrowUpRight, CheckCircle2 } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 
 const audiences = [
@@ -9,25 +9,28 @@ const audiences = [
     icon: GraduationCap,
     title: "Students",
     subtitle: "Final Year & Pre-Final Year",
-    description: "Kickstart your career journey with the right skills and industry connections.",
-    highlights: ["Internship Opportunities", "Skill Development", "Campus Placement Prep"],
+    description: "Kickstart your career journey with the right skills and industry connections before you graduate.",
+    highlights: ["Internship Opportunities", "Skill Development", "Campus Placement Prep", "Industry Exposure"],
     color: "#78B9F5",
+    bgGradient: "from-[#78B9F5]/10 to-[#78B9F5]/5",
   },
   {
     icon: Users,
     title: "Freshers",
     subtitle: "0-1 Year Experience",
-    description: "Transform your academic knowledge into job-ready expertise.",
-    highlights: ["Job-Ready Training", "Portfolio Building", "Interview Preparation"],
+    description: "Transform your academic knowledge into job-ready expertise and land your first dream role.",
+    highlights: ["Job-Ready Training", "Portfolio Building", "Interview Preparation", "Resume Enhancement"],
     color: "#BFA4F6",
+    bgGradient: "from-[#BFA4F6]/10 to-[#BFA4F6]/5",
   },
   {
     icon: Briefcase,
     title: "Working Professionals",
     subtitle: "Career Switchers & Upskill",
-    description: "Advance your career or switch to a new domain with expert guidance.",
-    highlights: ["Career Transition", "Upskilling Programs", "Leadership Development"],
-    color: "#78B9F5",
+    description: "Advance your career or switch to a new domain with expert guidance and structured learning.",
+    highlights: ["Career Transition", "Upskilling Programs", "Leadership Development", "Networking Access"],
+    color: "#0F203A",
+    bgGradient: "from-[#0F203A]/10 to-[#0F203A]/5",
   },
 ]
 
@@ -49,22 +52,23 @@ export function TargetAudience() {
   }, [])
 
   return (
-    <section ref={sectionRef} className="py-16 md:py-20 px-4 bg-[#0F203A] relative overflow-hidden">
-      {/* Background pattern */}
-      <div className="absolute inset-0 opacity-5">
-        <div className="absolute top-20 left-20 w-64 h-64 border border-white rounded-full" />
-        <div className="absolute bottom-20 right-20 w-48 h-48 border border-white rounded-full" />
+    <section ref={sectionRef} className="py-12 md:py-16 px-4 md:px-6 lg:px-8 bg-[#0F203A] relative overflow-hidden">
+      {/* Background decorations */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute top-20 left-20 w-64 h-64 border border-white/5 rounded-full" />
+        <div className="absolute bottom-20 right-20 w-48 h-48 border border-white/5 rounded-full" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-[#BFA4F6]/5 rounded-full blur-3xl" />
       </div>
 
-      <div className="container mx-auto max-w-6xl relative z-10">
+      <div className="w-full max-w-[1400px] mx-auto relative z-10">
         <div
           className={`text-center mb-12 transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
         >
-          <span className="inline-block bg-[#BFA4F6]/20 text-[#BFA4F6] px-4 py-1.5 rounded-full text-sm font-semibold mb-4">
+          <span className="inline-block bg-[#BFA4F6]/20 text-[#BFA4F6] px-5 py-2 rounded-full text-sm font-bold mb-4 backdrop-blur-sm">
             Target Audience
           </span>
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Who Is This For?</h2>
-          <p className="text-white/60 max-w-2xl mx-auto">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">Who Is This For?</h2>
+          <p className="text-white/60 max-w-2xl mx-auto text-lg">
             Our program is designed for individuals at every stage of their career journey
           </p>
         </div>
@@ -78,46 +82,59 @@ export function TargetAudience() {
                 key={index}
                 className={`bg-white border-0 rounded-2xl overflow-hidden transition-all duration-500 cursor-pointer ${
                   isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-                } ${isHovered ? "scale-105 shadow-2xl shadow-black/20" : "hover:scale-102"}`}
+                } ${isHovered ? "scale-[1.03] shadow-2xl shadow-black/30 -translate-y-2" : "hover:shadow-xl"}`}
                 style={{ transitionDelay: `${index * 150}ms` }}
                 onMouseEnter={() => setHoveredIndex(index)}
                 onMouseLeave={() => setHoveredIndex(null)}
               >
-                {/* Colored top bar */}
-                <div className="h-2 w-full" style={{ backgroundColor: audience.color }} />
+                {/* Colored top bar - expands on hover */}
+                <div
+                  className={`h-2 w-full transition-all duration-300 ${isHovered ? "h-3" : ""}`}
+                  style={{ backgroundColor: audience.color }}
+                />
 
                 <CardContent className="p-6">
                   <div className="flex items-start justify-between mb-4">
                     <div
-                      className={`w-14 h-14 rounded-2xl flex items-center justify-center transition-all duration-300 ${
-                        isHovered ? "scale-110 rotate-3" : ""
+                      className={`w-16 h-16 rounded-2xl flex items-center justify-center transition-all duration-300 ${
+                        isHovered ? "scale-110 rotate-6 shadow-lg" : ""
                       }`}
-                      style={{ backgroundColor: `${audience.color}20` }}
+                      style={{ backgroundColor: `${audience.color}15` }}
                     >
-                      <Icon className="h-7 w-7" style={{ color: audience.color }} />
+                      <Icon className="h-8 w-8" style={{ color: audience.color }} />
                     </div>
-                    <ArrowUpRight
-                      className={`h-5 w-5 text-[#0F203A]/30 transition-all duration-300 ${
-                        isHovered ? "text-[#BFA4F6] translate-x-1 -translate-y-1" : ""
+                    <div
+                      className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 ${
+                        isHovered ? "bg-[#BFA4F6] rotate-45" : "bg-[#0F203A]/5"
                       }`}
-                    />
+                    >
+                      <ArrowUpRight
+                        className={`h-5 w-5 transition-colors ${isHovered ? "text-white" : "text-[#0F203A]/30"}`}
+                      />
+                    </div>
                   </div>
 
                   <div className="mb-4">
-                    <h3 className="text-xl font-bold text-[#0F203A] mb-1">{audience.title}</h3>
-                    <p className="text-sm font-medium" style={{ color: audience.color }}>
+                    <h3 className="text-2xl font-bold text-[#0F203A] mb-1">{audience.title}</h3>
+                    <p className="text-sm font-semibold" style={{ color: audience.color }}>
                       {audience.subtitle}
                     </p>
                   </div>
 
-                  <p className="text-[#0F203A]/70 text-sm mb-4 leading-relaxed">{audience.description}</p>
+                  <p className="text-[#0F203A]/70 text-sm mb-5 leading-relaxed">{audience.description}</p>
 
-                  {/* Highlights */}
-                  <div className="space-y-2">
+                  {/* Highlights with icons */}
+                  <div className="space-y-2.5">
                     {audience.highlights.map((highlight, hIndex) => (
-                      <div key={hIndex} className="flex items-center gap-2 text-sm text-[#0F203A]/60">
-                        <div className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: audience.color }} />
-                        {highlight}
+                      <div
+                        key={hIndex}
+                        className={`flex items-center gap-2.5 text-sm transition-all duration-300 ${
+                          isHovered ? "translate-x-1" : ""
+                        }`}
+                        style={{ transitionDelay: `${hIndex * 50}ms` }}
+                      >
+                        <CheckCircle2 className="h-4 w-4 flex-shrink-0" style={{ color: audience.color }} />
+                        <span className="text-[#0F203A]/70">{highlight}</span>
                       </div>
                     ))}
                   </div>

@@ -6,7 +6,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { useState, useEffect, useRef } from "react"
-import { Send, User, Mail, Phone, Target, CheckCircle2 } from "lucide-react"
+import { User, Mail, Phone, Target, CheckCircle2, Sparkles, ArrowRight } from "lucide-react"
 
 const features = [
   "Free career counseling session",
@@ -24,6 +24,7 @@ export function ContactForm() {
     interest: "",
   })
   const [focusedField, setFocusedField] = useState<string | null>(null)
+  const [hoveredFeature, setHoveredFeature] = useState<number | null>(null)
   const sectionRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
@@ -45,16 +46,17 @@ export function ContactForm() {
   }
 
   return (
-    <section ref={sectionRef} className="py-16 md:py-20 px-4 bg-white">
-      <div className="container mx-auto max-w-6xl">
+    <section ref={sectionRef} className="py-12 md:py-16 px-4 md:px-6 lg:px-8 bg-white">
+      <div className="w-full max-w-[1400px] mx-auto">
         <div
           className={`text-center mb-12 transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
         >
-          <span className="inline-block bg-[#0F203A]/10 text-[#0F203A] px-4 py-1.5 rounded-full text-sm font-semibold mb-4">
+          <span className="inline-flex items-center gap-2 bg-[#0F203A]/10 text-[#0F203A] px-5 py-2 rounded-full text-sm font-bold mb-4">
+            <Sparkles className="h-4 w-4" />
             Start Your Journey
           </span>
-          <h2 className="text-3xl md:text-4xl font-bold text-[#0F203A] mb-4">Get Started Today</h2>
-          <p className="text-[#0F203A]/60 max-w-2xl mx-auto">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#0F203A] mb-4">Get Started Today</h2>
+          <p className="text-[#0F203A]/60 max-w-2xl mx-auto text-lg">
             Fill out the form below and our team will reach out to you within 24 hours
           </p>
         </div>
@@ -62,44 +64,64 @@ export function ContactForm() {
         <div
           className={`grid md:grid-cols-2 gap-8 transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
         >
-          {/* Left - Info */}
-          <div className="bg-gradient-to-br from-[#0F203A] to-[#1a2f52] rounded-3xl p-8 md:p-10 text-white">
-            <h3 className="text-2xl font-bold mb-6">Why Choose Us?</h3>
-            <p className="text-white/70 mb-8 leading-relaxed">
-              Join our comprehensive program and transform your career with expert guidance, real-world projects, and
-              guaranteed placement support.
-            </p>
+          {/* Left - Info - Enhanced */}
+          <div className="bg-gradient-to-br from-[#0F203A] via-[#162a48] to-[#1d3a5f] rounded-3xl p-8 md:p-10 text-white relative overflow-hidden">
+            {/* Decorative elements */}
+            <div className="absolute top-0 right-0 w-40 h-40 bg-[#BFA4F6]/10 rounded-full blur-3xl" />
+            <div className="absolute bottom-0 left-0 w-32 h-32 bg-[#78B9F5]/10 rounded-full blur-3xl" />
 
-            <div className="space-y-4 mb-8">
-              {features.map((feature, index) => (
-                <div key={index} className="flex items-center gap-3">
-                  <div className="w-8 h-8 bg-[#BFA4F6]/20 rounded-lg flex items-center justify-center">
-                    <CheckCircle2 className="h-4 w-4 text-[#BFA4F6]" />
-                  </div>
-                  <span className="text-white/90">{feature}</span>
-                </div>
-              ))}
-            </div>
+            <div className="relative z-10">
+              <h3 className="text-2xl md:text-3xl font-bold mb-6">Why Choose Us?</h3>
+              <p className="text-white/70 mb-8 leading-relaxed text-lg">
+                Join our comprehensive program and transform your career with expert guidance, real-world projects, and
+                guaranteed placement support.
+              </p>
 
-            {/* Stats */}
-            <div className="grid grid-cols-2 gap-4 pt-6 border-t border-white/10">
-              <div>
-                <div className="text-3xl font-bold text-[#BFA4F6]">500+</div>
-                <div className="text-sm text-white/60">Students Placed</div>
+              <div className="space-y-4 mb-8">
+                {features.map((feature, index) => {
+                  const isHovered = hoveredFeature === index
+                  return (
+                    <div
+                      key={index}
+                      className={`flex items-center gap-4 p-3 rounded-xl transition-all duration-300 cursor-pointer ${
+                        isHovered ? "bg-white/10 translate-x-2" : ""
+                      }`}
+                      onMouseEnter={() => setHoveredFeature(index)}
+                      onMouseLeave={() => setHoveredFeature(null)}
+                    >
+                      <div
+                        className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-300 ${
+                          isHovered ? "bg-[#BFA4F6] scale-110" : "bg-[#BFA4F6]/20"
+                        }`}
+                      >
+                        <CheckCircle2 className="h-5 w-5 text-white" />
+                      </div>
+                      <span className="text-white/90 font-medium">{feature}</span>
+                    </div>
+                  )
+                })}
               </div>
-              <div>
-                <div className="text-3xl font-bold text-[#78B9F5]">95%</div>
-                <div className="text-sm text-white/60">Success Rate</div>
+
+              {/* Stats - Enhanced */}
+              <div className="grid grid-cols-2 gap-6 pt-6 border-t border-white/10">
+                <div className="text-center p-4 bg-white/5 rounded-2xl">
+                  <div className="text-4xl font-bold text-[#BFA4F6]">500+</div>
+                  <div className="text-sm text-white/60 mt-1">Students Placed</div>
+                </div>
+                <div className="text-center p-4 bg-white/5 rounded-2xl">
+                  <div className="text-4xl font-bold text-[#78B9F5]">95%</div>
+                  <div className="text-sm text-white/60 mt-1">Success Rate</div>
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Right - Form */}
-          <Card className="border-0 shadow-xl shadow-[#BFA4F6]/10 rounded-3xl overflow-hidden">
+          {/* Right - Form - Enhanced */}
+          <Card className="border-2 border-[#0F203A]/10 shadow-2xl shadow-[#BFA4F6]/10 rounded-3xl overflow-hidden hover:border-[#BFA4F6]/30 transition-all duration-500">
             <CardContent className="p-8 md:p-10">
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="space-y-2">
-                  <Label htmlFor="name" className="text-[#0F203A] font-medium flex items-center gap-2">
+                  <Label htmlFor="name" className="text-[#0F203A] font-semibold flex items-center gap-2">
                     <User className="h-4 w-4 text-[#BFA4F6]" />
                     Full Name
                   </Label>
@@ -111,16 +133,18 @@ export function ContactForm() {
                     onFocus={() => setFocusedField("name")}
                     onBlur={() => setFocusedField(null)}
                     required
-                    className={`border-2 py-6 rounded-xl transition-all duration-300 ${
-                      focusedField === "name" ? "border-[#BFA4F6] ring-2 ring-[#BFA4F6]/20" : "border-[#0F203A]/10"
+                    className={`border-2 py-6 rounded-xl text-base transition-all duration-300 ${
+                      focusedField === "name"
+                        ? "border-[#BFA4F6] ring-4 ring-[#BFA4F6]/20 scale-[1.01]"
+                        : "border-[#0F203A]/10"
                     }`}
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="email" className="text-[#0F203A] font-medium flex items-center gap-2">
+                  <Label htmlFor="email" className="text-[#0F203A] font-semibold flex items-center gap-2">
                     <Mail className="h-4 w-4 text-[#BFA4F6]" />
-                    Email
+                    Email Address
                   </Label>
                   <Input
                     id="email"
@@ -131,14 +155,16 @@ export function ContactForm() {
                     onFocus={() => setFocusedField("email")}
                     onBlur={() => setFocusedField(null)}
                     required
-                    className={`border-2 py-6 rounded-xl transition-all duration-300 ${
-                      focusedField === "email" ? "border-[#BFA4F6] ring-2 ring-[#BFA4F6]/20" : "border-[#0F203A]/10"
+                    className={`border-2 py-6 rounded-xl text-base transition-all duration-300 ${
+                      focusedField === "email"
+                        ? "border-[#BFA4F6] ring-4 ring-[#BFA4F6]/20 scale-[1.01]"
+                        : "border-[#0F203A]/10"
                     }`}
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="phone" className="text-[#0F203A] font-medium flex items-center gap-2">
+                  <Label htmlFor="phone" className="text-[#0F203A] font-semibold flex items-center gap-2">
                     <Phone className="h-4 w-4 text-[#BFA4F6]" />
                     Phone Number
                   </Label>
@@ -151,14 +177,16 @@ export function ContactForm() {
                     onFocus={() => setFocusedField("phone")}
                     onBlur={() => setFocusedField(null)}
                     required
-                    className={`border-2 py-6 rounded-xl transition-all duration-300 ${
-                      focusedField === "phone" ? "border-[#BFA4F6] ring-2 ring-[#BFA4F6]/20" : "border-[#0F203A]/10"
+                    className={`border-2 py-6 rounded-xl text-base transition-all duration-300 ${
+                      focusedField === "phone"
+                        ? "border-[#BFA4F6] ring-4 ring-[#BFA4F6]/20 scale-[1.01]"
+                        : "border-[#0F203A]/10"
                     }`}
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="interest" className="text-[#0F203A] font-medium flex items-center gap-2">
+                  <Label htmlFor="interest" className="text-[#0F203A] font-semibold flex items-center gap-2">
                     <Target className="h-4 w-4 text-[#BFA4F6]" />
                     Area of Interest
                   </Label>
@@ -170,19 +198,25 @@ export function ContactForm() {
                     onFocus={() => setFocusedField("interest")}
                     onBlur={() => setFocusedField(null)}
                     required
-                    className={`border-2 py-6 rounded-xl transition-all duration-300 ${
-                      focusedField === "interest" ? "border-[#BFA4F6] ring-2 ring-[#BFA4F6]/20" : "border-[#0F203A]/10"
+                    className={`border-2 py-6 rounded-xl text-base transition-all duration-300 ${
+                      focusedField === "interest"
+                        ? "border-[#BFA4F6] ring-4 ring-[#BFA4F6]/20 scale-[1.01]"
+                        : "border-[#0F203A]/10"
                     }`}
                   />
                 </div>
 
                 <Button
                   type="submit"
-                  className="w-full bg-gradient-to-r from-[#BFA4F6] to-[#78B9F5] hover:opacity-90 hover:scale-[1.02] hover:shadow-lg hover:shadow-[#BFA4F6]/30 text-white font-bold py-6 text-lg transition-all duration-300 rounded-xl group"
+                  className="w-full bg-gradient-to-r from-[#BFA4F6] to-[#78B9F5] hover:opacity-90 hover:scale-[1.02] hover:shadow-xl hover:shadow-[#BFA4F6]/30 text-white font-bold py-7 text-lg transition-all duration-300 rounded-xl group"
                 >
                   Submit Application
-                  <Send className="ml-2 h-5 w-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                  <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-2 transition-transform" />
                 </Button>
+
+                <p className="text-center text-sm text-[#0F203A]/50">
+                  By submitting, you agree to our Terms of Service and Privacy Policy
+                </p>
               </form>
             </CardContent>
           </Card>
